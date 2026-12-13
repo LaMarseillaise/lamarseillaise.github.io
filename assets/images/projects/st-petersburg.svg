@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+<rect width="600" height="300" fill="#dceef5"/>
+<path d="M65 230H535M65 55V230" fill="none" stroke="#627f8c" stroke-width="2"/>
+<path d="M65 108H535" fill="none" stroke="#7a3b00" stroke-width="3" stroke-dasharray="9 7"/>
+<path d="M65 208L105 205L140 210L175 207L205 196L240 201L268 196L285 70L320 96L360 120L400 134L450 149L490 155L535 164" fill="none" stroke="#14657b" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="487" cy="57" r="29" fill="#16313d"/><text x="487" y="66" fill="white" font-family="Georgia,serif" font-size="28" text-anchor="middle">$2</text>
+<text x="65" y="270" fill="#16313d" font-family="Georgia,serif" font-size="22">A rare prize changes the average.</text>
+</svg>

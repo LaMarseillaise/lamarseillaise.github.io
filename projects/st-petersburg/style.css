@@ -1,0 +1,13 @@
+.intro { padding-block: 4rem 2.5rem; }
+.intro h1 { font-size: clamp(2.7rem, 6.5vw, 5rem); }
+.eyebrow { font-size: .9rem; }
+.intro-detail { max-width: 48rem; }
+.explanation { max-width: 48rem; padding-block: 3rem; }
+.explanation h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-block: 2rem 1rem; }
+.formula { font: clamp(1.1rem, 3vw, 1.6rem)/1.8 Georgia, serif; border-left: 3px solid var(--accent); padding-left: 1rem; }
+summary { cursor: pointer; padding-block: .75rem; font-weight: 600; }
+summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+code { overflow-wrap: anywhere; }
+st-petersburg-lottery { display: block; }
+st-petersburg-lottery:defined > .fallback { display: none; }
+@media (max-width: 500px) { .intro { padding-top: 2rem; } }

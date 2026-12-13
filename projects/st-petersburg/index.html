@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Petersburg Lottery · Andur Carr</title>
+<meta name="description" content="Choose an entry price, flip a virtual coin, and explore the gap between typical outcomes and expected value in the St. Petersburg lottery.">
+<link rel="canonical" href="https://andurcarr.com/projects/st-petersburg/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ac-20261124">
+<link rel="stylesheet" href="/assets/stylesheets/normalize.css"><link rel="stylesheet" href="/assets/stylesheets/main.css"><link rel="stylesheet" href="style.css">
+<script type="module" src="lottery.mjs"></script>
+</head><body>
+<a class="skip-link" href="#main">Skip to lottery</a>
+<header class="site-header page-width"><a class="wordmark" href="/" aria-label="Andur Carr, home">AC<span>.</span></a><nav aria-label="Main navigation"><a href="/projects/">Projects</a><a href="/musings/">Musings</a></nav></header>
+<main id="main" class="page-width" tabindex="-1">
+<section class="intro" aria-labelledby="title"><p class="eyebrow">Probability · Decisions · A very patient coin</p><h1 id="title">An infinite average.<br>A two-dollar prize.</h1><p class="lead">How much would you pay to play a game whose expected payout is infinite? Choose your price, then see what actually happens.</p>
+<p class="intro-detail">Flip a fair coin until the first heads. Heads on flip one pays $2; on flip two, $4; on flip three, $8. Each extra tail doubles the prize. The classic thought experiment has no ceiling. This browser experiment does—and shows you exactly how that changes the answer.</p></section>
+<st-petersburg-lottery><p class="fallback">The interactive lottery needs JavaScript. The rules, mathematics, and sources below remain readable without it.</p></st-petersburg-lottery>
+<section class="explanation" aria-labelledby="math"><h2 id="math">Where infinity enters</h2>
+<p>In the uncapped game, a first heads on flip <var>n</var> has probability 1/2<sup>n</sup> and pays $2<sup>n</sup>. Every possible stopping position contributes exactly $1 to the expected payout:</p>
+<p class="formula" aria-label="One half times two dollars, plus one quarter times four dollars, plus one eighth times eight dollars, and so on, equals one dollar plus one dollar plus one dollar, without end">½ × $2 + ¼ × $4 + ⅛ × $8 + …<br>= $1 + $1 + $1 + …</p>
+<p>Yet half of rounds pay only $2, and three quarters pay at most $4. The divergent average is not an infinite prize: the game stops with a finite payout with probability one. A finite simulation cannot establish an infinite expected value; the series supplies that argument. <a href="https://plato.stanford.edu/entries/paradox-stpetersburg/">Read the St. Petersburg paradox in the Stanford Encyclopedia of Philosophy.</a></p>
+<h2>What the ceiling changes</h2>
+<p>We cap each payout at $2<sup>m</sup>. After <var>m</var> − 1 tails, you have reached that ceiling, so another flip cannot change your prize. The smaller payouts each contribute $1 to the expectation; the ceiling bucket contributes $2. The exact expected payout is therefore $(<var>m</var> + 1).</p>
+<p>Try a $16 ceiling: expected payout is $5. At a $65,536 ceiling, it is $17. Raising the ceiling changes a rare outcome substantially without changing the many small prizes. Resetting with the same seed lets you compare these choices reproducibly; different ceilings consume different numbers of random draws, so their later rounds are not paired coin-for-coin.</p>
+<h2>An average is not a guarantee</h2>
+<p>Compare the median payout with the average. One large prize can pull the average up while most rounds remain small. A limited bankroll can also end your experiment before a rare prize arrives. These results describe the settings and sequence you played; they do not establish what everyone would choose or how much money is worth to them.</p>
+<p>The simulation uses play money, a deterministic pseudorandom generator, and at most 100,000 rounds per experiment. The house has no aggregate budget. Its per-round ceiling ranges from $2 to $1,048,576; the uncapped game appears only in the mathematical explanation.</p>
+<details><summary>Inspect the implementation and checks</summary><p>The independent JavaScript model uses integer cents and exposes its probability distribution. Checks enumerate all short coin sequences, compare payout probabilities and exact expectations, and exercise bankroll stopping, replay, and input boundaries.</p><p>Run <code>node projects/st-petersburg/check.mjs</code> from the repository root. <a href="model.mjs">Read the model</a> · <a href="check.mjs">Read the checks</a> · <a href="README.md">Implementation notes</a>.</p><p>Andur chose the subject and interaction concept. Implementation and automated checks were developed with AI assistance. This is an educational model, not a prediction of a visitor’s preferences.</p></details>
+</section></main>
+<footer class="site-footer page-width"><p>Play money · No accounts or external APIs</p><a href="/projects/">All projects</a></footer>
+</body></html>
