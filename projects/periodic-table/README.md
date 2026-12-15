@@ -8,6 +8,8 @@ At viewport widths of at least 1,200 CSS pixels, all 118 elements appear in a co
 
 Each element is a native button with a spoken name, number, category and pressed state. The table has one roving tab stop: left/right follows atomic number, up/down chooses the nearest column in the next occupied visual row, Home/End goes to hydrogen/oganesson, and Enter/Space selects. Categories have text labels as well as color. `?element=Cu` deep-links to an element. Default: carbon.
 
+The labeled **Browse all elements** native selector lists all 118 atomic numbers, symbols and names without requiring prior knowledge of a search term. Choosing an option does not move focus or change the details until **Show element** is activated; submission focuses the selected detail heading. Search and tile selections keep the selector synchronized. Controls wrap at narrow widths and enlarged text sizes.
+
 Electron diagrams show shell populations, not classical trajectories or orbital shapes. Expanded subshells are grouped by principal shell, not energy. Configuration exceptions are taken from source data, not inferred from an Aufbau filling rule.
 
 ## Data provenance
@@ -48,3 +50,5 @@ Data/model checks validate all electron totals and subshell capacities, distinct
 Browser checks: 1440 px continuous layout (32 columns, no page overflow); 390 px inset layout, mobile focus movement and shell diagram; 320 px no page overflow; carbon-14 half-life/abundance selection, copper exception, lawrencium correction, arrow-key navigation and Enter selection, failed search feedback, and no recorded console errors. These are focused browser checks, not an exhaustive device audit.
 
 Sizing revision (2026-11-24): verified no table or page overflow in the default view at 320, 390, 600, 700, 768, 1024, 1199, 1200 and 1440 CSS pixels, including both sides of the continuous-table breakpoint. Verified the larger-tile option creates table scrolling without page overflow, and phone search still selects and focuses element details. At 1440 × 900 the detail panels begin around y=786, visible in the initial viewport. Shorter screens can still require vertical scrolling.
+
+Selector revision (2026-12-14): isolated Chromium checks covered all 118 option labels, query initialization, explicit keyboard submission, heading focus, URL/pressed-state updates, and synchronization with search and arrow-key tile selection. At 320, 375, 768 and 1280 CSS pixels, the page had no horizontal overflow and the selector and submit button were at least 44 pixels tall. At 768 pixels with 200% root text, controls wrapped and the selector retained a visible focus outline; this was a CSS enlargement test, not actual browser zoom. Desktop, phone, enlarged-text and emulated forced-colors screenshots were inspected. No page errors were recorded. No actual screen-reader, cross-browser or complete WCAG audit is claimed; small visual tiles remain available alongside the selector and Larger tiles option.

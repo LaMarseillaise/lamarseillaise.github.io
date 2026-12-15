@@ -37,7 +37,9 @@ class PeriodicExplorer extends HTMLElement {
   }
   render() {
     this.innerHTML = `<section class="table-section" id="table-controls" aria-label="Periodic table">
-      <div class="table-toolbar"><form role="search"><label for="element-search">Find an element</label><input id="element-search" type="search" placeholder="Name, symbol, or number" autocomplete="off" maxlength="40"><button class="plain-button" type="submit">Find</button></form><label class="tile-size"><input id="larger-tiles" type="checkbox">Larger tiles (scroll if needed)</label><p class="table-status" role="status" id="search-status"></p></div>
+      <div class="table-toolbar"><form role="search"><label for="element-search">Find an element</label><input id="element-search" type="search" placeholder="Name, symbol, or number" autocomplete="off" maxlength="40"><button class="plain-button" type="submit">Find</button></form>
+      <form class="element-picker"><label for="element-choice">Browse all elements</label><select id="element-choice" name="element">${this.elements.map(e=>`<option value="${e.z}">${e.z} · ${escape(e.symbol)} — ${escape(e.name)}</option>`).join('')}</select><button class="plain-button" type="submit">Show element</button></form>
+      <label class="tile-size"><input id="larger-tiles" type="checkbox">Larger tiles (scroll if needed)</label><p class="table-status" role="status" id="search-status"></p></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Periodic table; scroll horizontally on small screens"><div class="element-grid">
         ${this.elements.map(e=>{
           const narrow=position(e.z), wide=position(e.z,true);
@@ -49,9 +51,14 @@ class PeriodicExplorer extends HTMLElement {
       <details class="legend-wrap"><summary>Element categories</summary><div class="legend" aria-label="Element categories">${Object.entries(families).map(([name,color])=>`<span style="--family:${color}"><i aria-hidden="true"></i>${name}</span>`).join('')}</div></details>
       </section><section class="detail page-width" id="element-detail" aria-labelledby="element-title"></section>`;
     this.querySelector('#larger-tiles').addEventListener('change',event=>this.toggleAttribute('data-roomy',event.target.checked));
-    this.querySelector('form').addEventListener('submit', event=>{
+    this.querySelector('.element-picker').addEventListener('submit', event=>{
       event.preventDefault();
-      const element = findElement(this.querySelector('input').value,this.elements);
+      this.select(Number(this.querySelector('#element-choice').value), true);
+      this.querySelector('#element-title').focus();
+    });
+    this.querySelector('form[role="search"]').addEventListener('submit', event=>{
+      event.preventDefault();
+      const element = findElement(this.querySelector('#element-search').value,this.elements);
       if (!element) { this.querySelector('#search-status').textContent='No match. Try a name, symbol, or atomic number from 1 to 118.'; return; }
       this.select(element.z, true);
       this.querySelector('#search-status').textContent=`Selected ${element.name}, element ${element.z}.`;
@@ -85,6 +92,8 @@ class PeriodicExplorer extends HTMLElement {
   select(z, reveal) {
     const element=this.elements[z-1];
     this.selected=element;
+    this.querySelector('#element-choice').value=String(z);
+    this.querySelector('#search-status').textContent='';
     this.querySelectorAll('[data-z]').forEach(button=>{
       button.setAttribute('aria-pressed',String(Number(button.dataset.z)===z));
       button.tabIndex=Number(button.dataset.z)===z?0:-1;
