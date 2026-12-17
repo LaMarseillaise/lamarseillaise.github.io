@@ -31,8 +31,11 @@ function display(artwork) {
   document.querySelector('#large-image').alt = image.alt;
   document.querySelector('#original').href = link.href;
   const visible = artworks.filter(item => !item.hidden), index = visible.indexOf(artwork);
-  document.querySelector('#previous').disabled = index === 0;
-  document.querySelector('#next').disabled = index === visible.length-1;
+  // Keep the focused control in the tab order at either end of the collection.
+  // step() enforces the boundary; aria-disabled conveys its unavailable action.
+  document.querySelector('#previous').setAttribute('aria-disabled', String(index === 0));
+  document.querySelector('#next').setAttribute('aria-disabled', String(index === visible.length-1));
+  document.querySelector('#viewer-position').textContent = `${link.dataset.title}. Illustration ${index+1} of ${visible.length}.`;
 }
 for (const artwork of artworks) {
   artwork.querySelector('.art-link').addEventListener('click', event => {
@@ -49,6 +52,7 @@ document.querySelector('#previous').addEventListener('click', () => step(-1));
 document.querySelector('#next').addEventListener('click', () => step(1));
 document.querySelector('#close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {event.preventDefault();step(event.key === 'ArrowLeft' ? -1 : 1);}
 });
 dialog.addEventListener('close', () => opener?.focus());

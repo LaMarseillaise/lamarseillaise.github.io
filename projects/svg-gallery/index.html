@@ -5,7 +5,7 @@
   <title>RegimeWeb SVG Gallery · Andur Carr</title>
   <meta name="description" content="A gallery of Andur Carr’s RegimeWeb SVG illustrations: symbols, scientific instruments, everyday objects, ships, transport, and arms. Public-domain sources are credited.">
   <meta name="theme-color" content="#f5f8fa">
-  <link rel="stylesheet" href="gallery.css"><script type="module" src="gallery.mjs"></script>
+  <link rel="stylesheet" href="gallery.css?v=20261216"><script type="module" src="gallery.mjs?v=20261216"></script>
 <link rel="canonical" href="https://andurcarr.com/projects/svg-gallery/">
 <link rel="icon" href="/favicon.ico?v=ac-20261124" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ac-20261124">
@@ -306,10 +306,11 @@
       <div><p>These illustrations come from my RegimeWeb project. The Hinduism (Om), Sikhism (Khanda), and Daoism (Yin and Yang) symbols were downloaded from public-domain sources. They are included for context and are not presented as my original drawings.</p><p>The Shaiva, Shakti, and Vaishnava designs incorporate that same public-domain Om symbol. The other designs in this selection are my work.</p><p>Names and groupings follow the project’s asset collection. The SVG files preserve their original geometry and can be viewed individually at any scale.</p><a href="https://github.com/LaMarseillaise/RegimeWeb/tree/master/app/assets/images/stamps">Browse the RegimeWeb artwork</a></div>
     </section>
   </main>
-  <dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-credit">
+  <dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-credit viewer-position">
     <div class="viewer-heading"><div><p id="viewer-category" class="category"></p><h2 id="viewer-title"></h2></div><button id="close" type="button" autofocus>Close</button></div>
     <div class="viewer-image"><img id="large-image" alt="" width="600" height="600"></div>
     <p id="viewer-credit"></p>
+    <p id="viewer-position" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="viewer-footer"><button id="previous" type="button">Previous</button><a id="original" href="#">Open SVG</a><button id="next" type="button">Next</button></div>
   </dialog>
   <footer class="wrap"><a href="/projects/">More projects by Andur Carr</a><a href="#title">Back to top</a></footer>

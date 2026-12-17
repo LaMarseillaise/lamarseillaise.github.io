@@ -32,6 +32,21 @@ modified clicks and the direct SVG link retain normal browser navigation.
 Search matches names, symbol titles and parent traditions, ignoring case and
 diacritics. Empty results and reset are explicit.
 
+The viewer reports each illustration's name and position within the filtered
+collection in a polite status region. Previous/Next remain focusable at the
+boundaries, marked `aria-disabled`; the navigation handler prevents out-of-range
+movement. This avoids losing keyboard focus when the current button becomes
+unavailable. Escape and Close restore focus to the link that opened the viewer.
+Modified arrow keys retain their browser/assistive-technology behavior.
+
+December 16, 2026: isolated Chromium checks covered both boundaries with keyboard
+activation, reverse navigation, a single search result, a filtered category,
+status text, opener restoration, and the direct-link fallback without JavaScript.
+Page and viewer had no horizontal overflow at 320/375/768/1280 CSS pixels, or
+with 200% root font size at 320/768. Small-screen, enlarged-text and emulated
+forced-colors screenshots were inspected. This is not actual browser zoom,
+spoken screen-reader output, cross-browser testing or a WCAG conformance claim.
+
 Serve the site root and open `/projects/svg-gallery/`. Verify with:
 
 ```sh
