@@ -1,0 +1,4 @@
+export {geoPath, geoOrthographic, geoGraticule10, geoRotation, geoInterpolate, geoArea, geoDistance, geoCentroid} from 'd3-geo';
+export {geoAirocean} from 'd3-geo-polygon';
+import GeographicLib from 'geographiclib-geodesic';
+export const ellipsoidDistance = (a,b) => GeographicLib.Geodesic.WGS84.Inverse(a[1],a[0],b[1],b[0]).s12 / 1000;

@@ -1,0 +1,12 @@
+{
+  "packages": {
+    "d3-array": "3.2.5",
+    "d3-geo": "3.1.1",
+    "d3-geo-projection": "4.0.1",
+    "d3-geo-polygon": "2.2.0",
+    "internmap": "2.0.3",
+    "geographiclib-geodesic": "2.2.0"
+  },
+  "esbuild": "0.27.2",
+  "sha256": "26f44b858fbcf20345a1dbfb68cfdf1c465ed33564a3930b7959407b878b41e0"
+}

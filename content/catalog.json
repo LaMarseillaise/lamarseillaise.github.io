@@ -1,5 +1,6 @@
 {
   "projects": [
+    {"slug":"dymaxion","title":"A world, unfolded","category":"Geometry & geography","description":"Move a regular icosahedron over Earth and watch the Dymaxion map change. Compare spherical and ellipsoidal distances between places.","meta":"Native Web Component · Gray–Fuller projection · Geodesics","link":"Unfold the world"},
     {"slug":"st-petersburg","title":"St. Petersburg lottery","category":"Probability & decisions","description":"Choose an entry price, play a round or run a batch, and compare typical prizes with the average. Explore payout ceilings and limited bankrolls.","meta":"Native Web Component · Seeded simulation · Exact probability checks","link":"Play the lottery"},
     {"slug":"transit","title":"Next stop","category":"Live open data","description":"Explore Boston bus stops on a map or in a list, with arrival cards, optional location matching, and a recorded example.","meta":"Web Components · MBTA API · OpenStreetMap","link":"Explore nearby stops"},
     {"slug":"fibonacci","title":"One problem, many languages","category":"Fibonacci & memoization","description":"Edit and run JavaScript, Ruby, and Python. Watch a cache fill, then compare Swift, Rust, C#, and Go reference implementations.","meta":"WebAssembly · Native Web Components · Exact integers","link":"Explore Fibonacci"},

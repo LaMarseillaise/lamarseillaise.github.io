@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_land.geojson",
+  "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "source_sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "accessed": "2026-12-17",
+  "processing": "Removed feature properties and bboxes; reversed complete polygon rings where needed to use D3 small-polygon winding. Coordinates unchanged."
+}
