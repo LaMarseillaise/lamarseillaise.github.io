@@ -1,5 +1,6 @@
 {
   "projects": [
+    {"slug":"unwrapping-the-circle","title":"Unwrapping the circle","category":"Geometry & quantum mechanics","description":"Turn a spring into a sine wave. Explore how rotating arrows explain matter waves, resonance, and the puzzle of fitting a wave around a ring.","meta":"Interactive SVG · Phase · Quantum uncertainty","link":"Trace the curve"},
     {"slug":"dymaxion","title":"A world, unfolded","category":"Geometry & geography","description":"Move a regular icosahedron over Earth and watch the Dymaxion map change. Compare spherical and ellipsoidal distances between places.","meta":"Native Web Component · Gray–Fuller projection · Geodesics","link":"Unfold the world"},
     {"slug":"st-petersburg","title":"St. Petersburg lottery","category":"Probability & decisions","description":"Choose an entry price, play a round or run a batch, and compare typical prizes with the average. Explore payout ceilings and limited bankrolls.","meta":"Native Web Component · Seeded simulation · Exact probability checks","link":"Play the lottery"},
     {"slug":"transit","title":"Next stop","category":"Live open data","description":"Explore Boston bus stops on a map or in a list, with arrival cards, optional location matching, and a recorded example.","meta":"Web Components · MBTA API · OpenStreetMap","link":"Explore nearby stops"},

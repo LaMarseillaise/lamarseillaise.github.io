@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unwrapping the circle · Andur Carr</title>
+<meta name="description" content="Turn a helix into a sine wave. Six interactive experiments connecting circles, matter waves, resonance, quantization and uncertainty.">
+<meta name="theme-color" content="#102d3a">
+<link rel="canonical" href="https://andurcarr.com/projects/unwrapping-the-circle/">
+<link rel="icon" href="/favicon.ico?v=ac-20261124" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ac-20261124">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/blue-32.png?v=ac-20261124" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/black-32.png?v=ac-20261124" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/blue-180.png?v=ac-20261124">
+<link rel="manifest" href="/site.webmanifest?v=ac-20261124">
+<link rel="stylesheet" href="/assets/stylesheets/main.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header page-width">
+  <a class="wordmark" href="/" aria-label="Andur Carr, home">AC<span>.</span></a>
+  <a href="/projects/">All projects</a>
+</header>
+<main id="main" tabindex="-1" class="page-width">
+  <div class="intro">
+    <div><p class="eyebrow">Geometry &amp; quantum mechanics</p>
+    <h1>Unwrapping<br><em>the circle</em></h1></div>
+    <div class="story">
+    <blockquote>“In sleep it sang to me. In dreams, it came…”<cite>With a slight change to <i>The Phantom of the Opera</i></cite></blockquote>
+    <p>I had a dream that I was supposed to make something for this site. Evidently, if I unwrapped a circle, I would get a sine wave. This had something to do with the wavelengths of particles, which led me to wonder whether particles might themselves be circles.</p>
+    <p>Well, here is the project. Let’s start with a spring.</p></div>
+  </div>
+  <noscript><p>The experiments need JavaScript. The explanations and mathematical notes below can be read without it.</p></noscript>
+  <section id="helix" aria-labelledby="first">
+    <wave-lab data-experiment="helix">
+      <div class="plate">
+        <div class="plate-head"><h2 id="first"><b>01</b> A change of perspective</h2><span data-badge></span></div>
+        <svg role="img" aria-label="Two turns of a circular helix"></svg>
+        <div class="legend"><span class="key">Helix</span><span class="key gold">Rotating radius</span><span data-readout></span></div>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="tilt">Viewing angle <span data-for="tilt"></span></label>
+          <input id="tilt" type="range" min="0" max="90" value="32">
+          <div class="options"><button data-set="tilt" value="0">End on</button><button data-set="tilt" value="32">Oblique</button><button data-set="tilt" value="90">Side on</button></div>
+        </div>
+        <div class="field">
+          <label for="turn">Point along the spring <span data-for="turn"></span></label>
+          <input id="turn" type="range" min="0" max="2" step=".005" value=".625">
+          <div class="options"><button data-play>Trace the curve</button><button data-set="turn" value="0">To start</button></div>
+        </div>
+      </div>
+    </wave-lab>
+    <div class="explain">
+      <p><strong>Look down the spring.</strong> Both turns fall on the same circle. Select <em>To start</em> and trace the curve. The gold point goes around twice. Now turn the spring sideways. The point still goes up and down, but each turn also carries it farther to the right.</p>
+      <p>Unroll a piece of string laid around a circle and you get a straight line. To get a sine wave, keep track of one more thing. As you go around, how high are you? Plot that height against distance traveled around the rim.</p>
+    </div>
+  </section>
+  <nav class="contents" aria-label="More experiments">
+    <a href="#phase">02 · Matter waves</a><a href="#resonance">03 · Resonance</a><a href="#ring">04 · The ring</a><a href="#combine">05 · Wave packets</a><a href="#packet">06 · Uncertainty</a>
+  </nav>
+  <section class="chapter" id="phase">
+    <div class="copy">
+      <p class="eyebrow">02 / Matter waves</p>
+      <h2>What is going around?</h2>
+      <p>Imagine a row of little clocks, one at each point along a line. Each clock has a single hand. The angle of that hand is called the <em>phase</em>.</p>
+      <p>At one instant, scan along a free particle’s ideal plane wave. The distance over which the hand turns once is the wavelength. <strong>Double the momentum.</strong> How far do you go before you see the same angle again?</p>
+      <p>The arrow represents a complex number. Its two coordinates oscillate. Its length stays fixed, so the probability density, given by the length squared, stays constant too. The diagram gives us no reason to think the particle is shaped like a circle.</p>
+      <details><summary>From Euler to de Broglie</summary>
+        <p>Euler’s formula packs the two coordinates into a single number.</p>
+        <p class="math">e<sup>iθ</sup> = cos θ + i sin θ</p>
+        <p>For a plane wave, ψ(x,t) = A e<sup>i(kx − ωt)</sup>. Here k = 2π/λ, and ω is the angular frequency. We freeze time at zero and draw the arrow in units of A. Its tip traces a helix if we plot both components against position.</p>
+        <p class="math">λ = h / |p|</p>
+        <p>Here h is Planck’s constant and p is momentum. Our starting momentum is h divided by four nanometers. One nanometer is a billionth of a meter. The four-nanometer view is a small window onto an infinite ideal wave, which cannot be normalized on the whole line. We will localize it later.</p>
+      </details>
+    </div>
+    <wave-lab data-experiment="phase">
+      <div class="plate">
+        <div class="plate-head"><h3>One instant in space</h3><span data-badge></span></div>
+        <svg role="img" aria-label="Phase and the two components of a matter wave"></svg>
+        <div class="legend"><span class="key">Real · cosine</span><span class="key gold dashed">Imaginary · sine</span></div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="momentum">Momentum <span data-for="momentum"></span></label><input id="momentum" type="range" min="1" max="4" value="1" step=".25"></div>
+        <div class="field"><label for="point">Position <span data-for="point"></span></label><input id="point" type="range" min="0" max="4" value="1.5" step=".01"></div>
+        <p data-readout></p>
+      </div>
+    </wave-lab>
+  </section>
+  <section class="chapter" id="resonance">
+    <div class="copy">
+      <p class="eyebrow">03 / Interference &amp; resonance</p>
+      <h2>When do the pushes add up?</h2>
+      <p>What was singing to me in my sleep? I seem to remember the circles resonating with one another. Let’s try a simpler problem. Give a mass on a spring two identical pushes in the same direction. Could the second push bring it to a stop?</p>
+      <p><strong>Try two pushes half a cycle apart.</strong> The mass is passing back through its starting point at precisely the speed you gave it, moving the other way. Now wait a whole cycle between pushes. Each one adds to the previous motion.</p>
+      <p>Adding oscillations gives us <em>interference</em>. A system building up a large response to a drive at its natural frequency is an example of <em>resonance</em>. Here the spring keeps perfect time and loses no energy to friction.</p>
+      <details><summary>Why draw pushes as arrows?</summary>
+        <p>Each push adds the same velocity. Between pushes the pair (velocity, angular frequency × displacement) rotates like a clock hand. At the final push, draw the contributions from newest to oldest, tip to tail. The distance from start to finish gives the oscillation amplitude in units of a single push.</p>
+        <p>This model uses evenly spaced instantaneous kicks. A real swing has damping and a more complicated drive. A finite train of kicks can also leave some motion at other intervals.</p>
+      </details>
+    </div>
+    <wave-lab data-experiment="resonance">
+      <div class="plate">
+        <div class="plate-head"><h3>Adding the motions</h3><span data-badge></span></div>
+        <svg role="img" aria-label="Individual contributions and resulting amplitude"></svg>
+        <div class="legend"><span class="key">Contributions</span><span class="key gold">Result</span></div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="beats">Time between pushes <span data-for="beats"></span></label><input type="range" id="beats" min=".5" max="1.5" step=".01" value=".85"></div>
+        <div class="field"><label for="count">Pushes <span data-for="count"></span></label><input type="range" id="count" min="2" max="12" value="6"></div>
+        <div class="options"><button data-set="beats" value=".5">Half cycle</button><button data-set="beats" value="1">Full cycle</button></div>
+        <p data-readout></p>
+      </div>
+    </wave-lab>
+  </section>
+  <aside class="interlude">
+    <h2>Does that make them entangled?</h2>
+    <div><p>Imagine two clocks set to the same time. Reading one tells you what the other says. You could still describe each clock separately. The agreement alone would be a poor test for entanglement.</p>
+    <p>For a pair in a <em>pure</em> quantum state, the test is whether the joint wavefunction can be written as a product of one wavefunction for each particle. If it can’t, the pair is entangled. All the arrows we just added describe a single spring. We haven’t even introduced a second quantum system.</p></div>
+  </aside>
+  <section class="chapter" id="ring">
+    <div class="copy">
+      <p class="eyebrow">04 / Quantization</p>
+      <h2>Wrap it back up.</h2>
+      <p>Suppose we confine a particle to a perfectly circular track. Walk once around it and you return to the very same point. What should the little clock there say?</p>
+      <p><strong>Try two and a half turns of phase.</strong> At the gold seam, the wave’s imaginary part comes back to zero. That seems promising until you look at the real part. Its sign has flipped. The whole arrow has to come back to itself.</p>
+      <p>For a single traveling wave, only a whole number of turns will do. We have arrived at discrete possibilities for momentum simply by requiring the wave to agree with itself.</p>
+      <details><summary>Derive the allowed angular momenta</summary>
+        <p>On an ideal ring of radius r with no magnetic flux, the phase accumulated in one lap is 2πn. For nonzero momentum, the circumference fits |n| wavelengths, so 2πr = |n|λ. Use λ = h/|p| and give p a sign for direction.</p>
+        <p class="math">L<sub>z</sub> = rp = nħ</p>
+        <p>Here ħ = h/(2π). The control shows positive windings. Negative integers take the opposite direction, and zero gives a constant wavefunction. General states can combine allowed waves.</p>
+      </details>
+    </div>
+    <wave-lab data-experiment="ring">
+      <div class="plate">
+        <div class="plate-head"><h3>One trip around the ring</h3><span data-badge></span></div>
+        <svg role="img" aria-label="A wave on a ring with its two endpoint phases"></svg>
+        <div class="legend"><span class="key">Real part, drawn radially</span><span class="key gold">Seam</span></div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="winding">Turns of phase per lap <span data-for="winding"></span></label><input type="range" id="winding" min="1" max="6" step=".05" value="2.5"></div>
+        <div class="options"><button data-set="winding" value="2">2 turns</button><button data-set="winding" value="2.5">2½ turns</button><button data-set="winding" value="3">3 turns</button></div>
+        <p data-readout></p>
+      </div>
+    </wave-lab>
+  </section>
+  <section class="chapter" id="combine">
+    <div class="copy">
+      <p class="eyebrow">05 / Wave packets</p>
+      <h2>Can we put a particle somewhere?</h2>
+      <p>Cut the track at the point opposite our seam and lay it out straight. The left and right ends now represent the same place. We’ll call the seam in the middle home.</p>
+      <p>Start with one wave. Its arrow turns once around the track. Add a second wave that turns twice, a third that turns three times, and so on. Arrange for them all to point the same way at home.</p>
+      <p><strong>Try five waves and move a fifth of a lap from home.</strong> Each arrow has turned a little farther than the previous one. Together they form a closed pentagon. Their sum is zero, so the probability density there vanishes.</p>
+      <details><summary>Why the peak grows narrower</summary>
+        <p>The more rates of turning we include, the sooner the arrows fan out as we leave home. With N equally weighted waves the first zero lies 1/N of a lap from home, provided N exceeds one. The smaller side peaks are real features of this particular sum.</p>
+        <p>Each arrow is drawn with unit length. For a normalized state we divide the squared length of their sum by N. The graph shows density relative to a uniform distribution, so its average is one. A tall peak is a density, not a probability larger than one. This is a snapshot at one instant.</p>
+      </details>
+    </div>
+    <wave-lab data-experiment="combine">
+      <div class="plate">
+        <div class="plate-head"><h3>One lap, laid flat</h3><span data-badge></span></div>
+        <svg role="img" aria-label="Phase arrows at one point and probability density around the track"></svg>
+        <div class="legend"><span class="key">Arrows &amp; density</span><span class="key gold">Sum &amp; probe</span></div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="waves">Waves <span data-for="waves"></span></label><input type="range" id="waves" min="1" max="9" value="5"></div>
+        <div class="field"><label for="probe">Offset from home <span data-for="probe"></span></label><input type="range" id="probe" min="-.5" max=".5" step=".005" value=".2"></div>
+        <div class="options"><button data-set="probe" value="0">Home</button><button data-set="probe" value=".2">⅕ of a lap</button></div>
+        <p data-readout></p>
+      </div>
+    </wave-lab>
+  </section>
+  <section class="chapter" id="packet">
+    <div class="copy">
+      <p class="eyebrow">06 / Uncertainty</p>
+      <h2>How precisely can we know?</h2>
+      <p>Now trade the ring for an open line. Instead of a handful of equally weighted waves, use a continuous range of momenta, giving the greatest weight to those near the middle. With just the right weights we get a bell-shaped packet.</p>
+      <p><strong>Squeeze the position distribution.</strong> To get the cancellation to happen sooner, we have to include a wider range of momenta. The two plots show the resulting probabilities for an ensemble of identically prepared particles.</p>
+      <p>This trade-off is already present in the state we prepared, before anyone tries to measure it. It is the position–momentum uncertainty principle.</p>
+      <details><summary>What do the widths measure?</summary>
+        <p>The shaded bands extend one standard deviation on either side of the mean. The axes show offsets from the means. Each curve has unit total area over its full infinite domain. The vertical scales stay fixed while you move the slider.</p>
+        <p class="math">Δx Δp ≥ ħ/2</p>
+        <p>These are minimum-uncertainty Gaussian packets, with no extra quadratic phase. They attain equality. Other states can have a larger product. We’re comparing different preparations at a single instant.</p>
+      </details>
+    </div>
+    <wave-lab data-experiment="packet">
+      <div class="plate">
+        <div class="plate-head"><h3>Probability densities</h3><span data-badge></span></div>
+        <svg role="img" aria-label="Position and momentum distributions"></svg>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="spread">Position spread <span data-for="spread"></span></label><input id="spread" type="range" min=".25" max="2" step=".01" value=".6"></div>
+        <p data-readout></p>
+      </div>
+    </wave-lab>
+  </section>
+  <section class="closing"><h2>So, was it a circle?</h2>
+    <p>The dream had the geometry about right. What goes around the circle is a phase. What we can sometimes learn from the way it goes around is how much momentum a particle has. I think that is a rather good return on a night’s sleep.</p>
+    <blockquote>“Please do not disturb my circles.”<cite>Attributed to Archimedes at the fall of Syracuse</cite></blockquote>
+  </section>
+  <details class="sources"><summary>Sources, assumptions &amp; credits</summary>
+    <ul>
+      <li><a href="https://openstax.org/books/college-physics-ap-courses/pages/16-6-uniform-circular-motion-and-simple-harmonic-motion">OpenStax on projecting circular motion</a> and <a href="https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations">driven oscillations</a></li>
+      <li><a href="https://ocw.mit.edu/courses/8-21-the-physics-of-energy-fall-2009/1be66135d420fdb3b5ec0c84743d9b34_MIT8_21s09_lec06.pdf">MIT on matter waves and the de Broglie relation</a></li>
+      <li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information">IBM Quantum on composite systems and entanglement</a></li>
+      <li><a href="https://books.physics.oregonstate.edu/GCF/ringmot.html">Oregon State University on motion on a ring</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle">OpenStax on wave packets and uncertainty</a></li>
+      <li><a href="https://math.nyu.edu/Archimedes/Death/Histories.html">Accounts of the death of Archimedes</a> collected by Chris Rorres. The closing line paraphrases the story.</li>
+    </ul>
+    <p>Dream and project idea by Andur Carr. Explanations, illustrations, code and checks developed with AI assistance. See the <a href="README.md">model notes</a> or continue to <a href="/projects/astrometrics/">Astrometrics</a>.</p>
+  </details>
+</main>
+<footer class="site-footer page-width"><p>Andur Carr · Unwrapping the circle</p><a href="/projects/">More projects</a></footer>
+</body></html>
